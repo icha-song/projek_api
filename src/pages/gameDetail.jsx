@@ -1,9 +1,12 @@
 import { useEffect, useState } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams, Link, useNavigate } from "react-router-dom";
 import { fetchGameDetail, fetchGameScreenshots } from "../services/api";
+import Breadcrumb from "../components/breadcrumb";
+
 
 export default function GameDetail() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const [game, setGame] = useState(null);
   const [screenshots, setScreenshots] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -32,10 +35,10 @@ export default function GameDetail() {
   }, [id]);
 
   if (loading) {
-    return (
-      <div className="pt-24 px-4 pb-12">
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-gray-200 rounded-lg h-96 animate-pulse"></div>
+  return (
+    <div className="bg-gray-900 text-white min-h-screen pt-24 px-4 pb-12">
+      <div className="max-w-4xl mx-auto">
+          <div className="bg-gray-700 rounded-lg h-96 animate-pulse"></div>
         </div>
       </div>
     );
@@ -43,32 +46,32 @@ export default function GameDetail() {
 
   if (error || !game) {
     return (
-      <div className="pt-24 px-4 pb-12">
+      <div className="bg-gray-900 text-white min-h-screen pt-24 px-4 pb-12">
         <div className="max-w-4xl mx-auto">
-          <div className="bg-red-100 border border-red-400 text-red-700 px-6 py-4 rounded-lg mb-6">
+          <div className="bg-red-900 border border-red-600 text-red-200 px-6 py-4 rounded-lg mb-6">
             {error}
           </div>
-          <Link
-            to="/explore"
+          <button
+            onClick={() => navigate(-1)}
             className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg"
           >
-            ← Kembali ke Explore
-          </Link>
+            ← Kembali
+          </button>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="pt-24 px-4 pb-12">
+    <div className="bg-gray-900 text-white min-h-screen pt-24 px-4 pb-12">
       <div className="max-w-4xl mx-auto">
         {/* Back Button */}
-        <Link
-          to="/explore"
+        <button
+          onClick={() => navigate(-1)}
           className="inline-block mb-6 text-blue-600 hover:text-blue-700 font-semibold"
         >
-          ← Kembali ke Explore
-        </Link>
+          ← Kembali
+        </button>
 
         {/* Main Image */}
         <div className="mb-8 rounded-lg overflow-hidden">
@@ -80,22 +83,25 @@ export default function GameDetail() {
         </div>
 
         {/* Game Info */}
-        <div className="bg-white rounded-lg shadow-lg p-8 mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">{game.name}</h1>
+        <div className="bg-gray-800 rounded-lg shadow-lg p-8 mb-8">
+
+        <Breadcrumb game={game} />
+
+          <h1 className="text-4xl font-bold text-white mb-4">{game.name}</h1>
 
           {/* Rating and Release */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 pb-8 border-b">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8 pb-8 border-gray-700 border-b">
             <div>
-              <p className="text-gray-600 text-sm mb-1">Rating</p>
+              <p className="text-gray-300 text-sm mb-1">Rating</p>
               <p className="text-3xl font-bold text-yellow-500">⭐ {game.rating}</p>
             </div>
             <div>
-              <p className="text-gray-600 text-sm mb-1">Tanggal Rilis</p>
-              <p className="text-2xl font-semibold text-gray-900">{game.released || "N/A"}</p>
+              <p className="text-gray-300 text-sm mb-1">Tanggal Rilis</p>
+              <p className="text-2xl font-semibold text-white">{game.released || "N/A"}</p>
             </div>
             <div>
-              <p className="text-gray-600 text-sm mb-1">Metacritic</p>
-              <p className="text-2xl font-semibold text-gray-900">
+              <p className="text-gray-300 text-sm mb-1">Metacritic</p>
+              <p className="text-2xl font-semibold text-white">
                 {game.metacritic ? `${game.metacritic}/100` : "N/A"}
               </p>
             </div>
@@ -103,16 +109,21 @@ export default function GameDetail() {
 
           {/* Genres */}
           {game.genres && game.genres.length > 0 && (
-            <div className="mb-8 pb-8 border-b">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Genre</h3>
+            <div className="mb-8 pb-8 border-gray-700 border-b">
+              <h3 className="text-xl font-bold text-white mb-3">Genre</h3>
               <div className="flex flex-wrap gap-2">
                 {game.genres.map((genre) => (
-                  <span
-                    key={genre.id}
-                    className="bg-blue-100 text-blue-800 px-4 py-2 rounded-full font-semibold"
-                  >
-                    {genre.name}
-                  </span>
+                  <Link
+                  key={genre.id}
+                  to={`/explore?genre=${genre.id}&genreName=${encodeURIComponent(genre.name)}`}
+                  className="
+                    bg-blue-900 text-blue-200 px-4 py-2 rounded-full font-semibold
+                    hover:bg-blue-800 hover:text-white
+                    transition cursor-pointer
+                  "
+                >
+                  {genre.name}
+                </Link>
                 ))}
               </div>
             </div>
@@ -120,16 +131,23 @@ export default function GameDetail() {
 
           {/* Platforms */}
           {game.platforms && game.platforms.length > 0 && (
-            <div className="mb-8 pb-8 border-b">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Platform</h3>
+            <div className="mb-8 pb-8 border-gray-700 border-b">
+              <h3 className="text-xl font-bold text-white mb-3">Platform</h3>
               <div className="flex flex-wrap gap-2">
                 {game.platforms.map((platform) => (
-                  <span
+                  <Link
                     key={platform.platform.id}
-                    className="bg-gray-200 text-gray-800 px-4 py-2 rounded-full"
+                    to={`/explore?platform=${platform.platform.id}&platformName=${encodeURIComponent(
+                      platform.platform.name
+                    )}`}
+                    className="
+                      bg-gray-700 text-gray-200 px-4 py-2 rounded-full
+                      hover:bg-gray-600 hover:text-white
+                      transition cursor-pointer
+                    "
                   >
                     {platform.platform.name}
-                  </span>
+                  </Link>
                 ))}
               </div>
             </div>
@@ -138,8 +156,8 @@ export default function GameDetail() {
           {/* Developers */}
           {game.developers && game.developers.length > 0 && (
             <div className="mb-8">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Developer</h3>
-              <p className="text-gray-700">
+              <h3 className="text-xl font-bold text-white mb-3">Developer</h3>
+              <p className="text-gray-300">
                 {game.developers.map((dev) => dev.name).join(", ")}
               </p>
             </div>
@@ -147,10 +165,10 @@ export default function GameDetail() {
 
           {/* Description */}
           {game.description && (
-            <div className="mt-8 pt-8 border-t">
-              <h3 className="text-xl font-bold text-gray-900 mb-3">Deskripsi</h3>
+            <div className="mt-8 pt-8 border-gray-700 border-t">
+              <h3 className="text-xl font-bold text-white mb-3">Deskripsi</h3>
               <div
-                className="text-gray-700 leading-relaxed"
+                className="text-gray-300 leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: game.description }}
               />
             </div>
@@ -160,7 +178,7 @@ export default function GameDetail() {
         {/* Screenshots */}
         {screenshots.length > 0 && (
           <div className="mb-8">
-            <h2 className="text-3xl font-bold text-gray-900 mb-6">Screenshot</h2>
+            <h2 className="text-3xl font-bold text-white mb-6">Screenshot</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {screenshots.map((screenshot) => (
                 <div

@@ -1,8 +1,9 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Home from "./pages/index";
-import ExploreGames from "./pages/games";
 import GameDetail from "./pages/gameDetail";
 import MainNavbar from "./components/navbar";
+import Explore from "./pages/explore";
+
 
 function App() {
   return (
@@ -10,8 +11,8 @@ function App() {
       <MainNavbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/explore" element={<ExploreGames />} />
-        <Route path="/game/:id" element={<GameDetail />} />
+        <Route path="/games/:id" element={<GameDetail />} />
+                <Route path="/explore" element={<Explore />} />
       </Routes>
     </BrowserRouter>
   );

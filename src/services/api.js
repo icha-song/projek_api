@@ -16,11 +16,21 @@ export async function rawgGet(path, params = {}) {
 }
 
 // fetch list games
-export async function fetchGames({ page = 1, page_size = 20, search = "" } = {}) {
-  if (search.trim()) {
-    return rawgGet("/games", { page, page_size, search: search.trim() });
+export async function fetchGames({ page = 1, page_size = 20, search = "", genre, platforms, ordering } = {}) {
+  const params = { page, page_size };
+  if (search && search.trim()) {
+    params.search = search.trim();
   }
-  return rawgGet("/games", { page, page_size });
+  if (genre && genre.trim()) {
+    params.genres = genre.trim();
+  }
+  if (platforms && platforms.trim()) {
+    params.platforms = platforms.trim();
+  }
+  if (ordering) {
+    params.ordering = ordering;
+  }
+  return rawgGet("/games", params);
 }
 
 // fetch detail game by id
