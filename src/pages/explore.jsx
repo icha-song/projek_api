@@ -10,7 +10,7 @@ export default function Explore() {
 
   const ordering = searchParams.get("ordering") || "-added";
   const genre = searchParams.get("genre");
-  const platform = searchParams.get("platform");
+  const platforms = searchParams.get("platforms");
   const search = searchParams.get("search") || "";
 
   const [games, setGames] = useState([]);
@@ -23,7 +23,7 @@ export default function Explore() {
   useEffect(() => {
     setGames([]);
     setPage(1);
-  }, [ordering, genre, platform, search]);
+  }, [ordering, genre, platforms, search]);
 
   // fetch data
   useEffect(() => {
@@ -35,7 +35,7 @@ export default function Explore() {
           page,
           ordering,
           genre,
-          platforms: platform,
+          platforms,
           search,
         });
 
@@ -54,11 +54,11 @@ export default function Explore() {
     }
 
     loadGames();
-  }, [page, ordering, genre, platform, search]);
+  }, [page, ordering, genre, platforms, search]);
 
   return (
     <div className="bg-gray-900 min-h-screen">
-      <div className="text-white pt-24 px-6 max-w-7xl mx-auto">
+      <div className="text-white pt-24 px-6 max-w-7xl mx-auto flex flex-col min-h-[calc(100vh-6rem)]">
         <h1 className="text-3xl font-bold mb-6">Explore Games</h1>
 
         <ExploreTabs />

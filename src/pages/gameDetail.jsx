@@ -53,9 +53,10 @@ export default function GameDetail() {
           </div>
           <button
             onClick={() => navigate(-1)}
-            className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-6 rounded-lg"
+            className="p-2 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white rounded-lg transition-colors duration-200"
+            title="Kembali"
           >
-            ← Kembali
+            ←
           </button>
         </div>
       </div>
@@ -65,13 +66,6 @@ export default function GameDetail() {
   return (
     <div className="bg-gray-900 text-white min-h-screen pt-24 px-4 pb-12">
       <div className="max-w-4xl mx-auto">
-        {/* Back Button */}
-        <button
-          onClick={() => navigate(-1)}
-          className="inline-block mb-6 text-blue-600 hover:text-blue-700 font-semibold"
-        >
-          ← Kembali
-        </button>
 
         {/* Main Image */}
         <div className="mb-8 rounded-lg overflow-hidden">

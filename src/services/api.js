@@ -42,3 +42,13 @@ export async function fetchGameDetail(id) {
 export async function fetchGameScreenshots(id) {
   return rawgGet(`/games/${id}/screenshots`);
 }
+
+// fetch genres
+export async function fetchGenres() {
+  return rawgGet("/genres");
+}
+
+// fetch platforms
+export async function fetchPlatforms() {
+  return rawgGet("/platforms");
+}

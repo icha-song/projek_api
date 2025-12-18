@@ -22,10 +22,10 @@ export default function ExploreTabs() {
         <button
           key={tab.value}
           onClick={() => changeTab(tab.value)}
-          className={`px-4 py-2 rounded-full font-semibold ${
+          className={`px-4 py-2 rounded-full font-semibold transition-all duration-200 ${
             active === tab.value
-              ? "bg-white text-black"
-              : "bg-neutral-800 text-gray-300"
+              ? "bg-blue-800 text-white shadow-lg"
+              : "bg-neutral-800 text-gray-300 hover:bg-neutral-700 hover:text-white"
           }`}
         >
           {tab.label}

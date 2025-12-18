@@ -33,7 +33,7 @@ export default function GameGrid({ games, loading, hasMore, onLoadMore, loadingM
         <div className="text-center mt-10 mb-10">
           <button
             onClick={onLoadMore}
-            className="px-6 py-3 bg-neutral-800 hover:bg-neutral-700 rounded-lg text-white font-semibold"
+            className="px-6 py-3 bg-neutral-900 hover:bg-neutral-800 hover:scale-[1.03] transition duration-300 rounded-lg text-white font-semibold"
           >
             Load More
           </button>

@@ -10,7 +10,7 @@ export default function GameCard({ game }) {
           className="h-48 w-full object-cover"
         />
         <div className="p-4">
-          <h3 className="font-semibold text-white group-hover:text-blue-400 transition">
+          <h3 className="font-semibold text-white group-hover:text-yellow-400 transition">
             {game.name}
           </h3>
           <p className="text-sm text-gray-400">

@@ -19,7 +19,7 @@ export default function MainNavbar() {
       <div className="max-w-screen-xl mx-auto flex items-center justify-between p-4">
         {/* LEFT: Logo */}
         <Link to="/" className="flex items-center space-x-3">
-          <img src="/logo.png" className="h-8" alt="HalloGames Logo" />
+          <img src="/logo.png" className="h-8" alt="HallofGames Logo" />
           <span className="text-2xl font-bold text-white">Hall of Games</span>
         </Link>
 
