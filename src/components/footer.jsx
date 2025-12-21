@@ -19,6 +19,9 @@ export default function Footer() {
           <li>
               <Link to="/explore" class="mr-4 hover:underline md:mr-6">Games</Link>
           </li>
+          {/* <li>
+              <Link to="/api-docs" class="mr-4 hover:underline md:mr-6">API Docs</Link>
+          </li> */}
       </ul>
       <span class="text-sm text-gray-500 sm:text-center dark:text-gray-400">© 2021-2022 <a href="#" class="hover:underline">Flowbite™</a>. All Rights Reserved.</span>
   </div>

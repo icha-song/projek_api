@@ -1,6 +1,15 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export default function GameCard({ game }) {
+  const navigate = useNavigate();
+
+  const handleGenreClick = (e, genreId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    // Navigate to explore with genre filter
+    navigate(`/explore?genre=${genreId}`);
+  };
+
   return (
     <Link to={`/games/${game.id}`}>
       <div className="group bg-gray-800 rounded-lg overflow-hidden hover:scale-[1.03] transition duration-300">
@@ -21,7 +30,9 @@ export default function GameCard({ game }) {
             {game.genres.slice(0, 3).map((g) => (
               <span
                 key={g.id}
-                className="text-xs bg-gray-600 text-white px-2 py-1 rounded"
+                onClick={(e) => handleGenreClick(e, g.id)}
+                className="inline-block text-xs text-gray-300 bg-gray-700 px-2 py-1 rounded hover:bg-gray-600 hover:underline cursor-pointer transition-all duration-200"
+                title={`Filter by ${g.name}`}
               >
                 {g.name}
               </span>

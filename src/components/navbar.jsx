@@ -73,7 +73,14 @@ export default function MainNavbar() {
               Games
             </Link>
           </li>
-          {/* Tambahkan menu lain di sini */}
+          {/* <li>
+            <Link
+              to="/api-docs"
+              className="text-gray-200 hover:text-yellow-400 transition duration-200"
+            >
+              API Docs
+            </Link>
+          </li> */}
         </ul>
       </div>
     </nav>
